@@ -7,3 +7,10 @@ out/
 *.tsbuildinfo
 .env*
 !.env.example
+.agent
+.agents
+.codex
+.cursor
+.gemini
+.impeccable
+.openai
