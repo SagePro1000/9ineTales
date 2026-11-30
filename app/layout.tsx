@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { HashScroll } from "@/components/hash-scroll";
-import "@/styles/fonts.css";
 import "@/styles/tokens.css";
-import "@/styles/globals.css";
+import "./globals.css";
+import { Bangers, Syne } from "next/font/google"
+
+const bangers = Bangers({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bangers",
+});
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-syne"
+})
 
 export const metadata: Metadata = {
   title: {
@@ -18,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${bangers.variable} ${syne.variable}`}>
       <body>
         <HashScroll />
         {children}

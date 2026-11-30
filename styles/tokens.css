@@ -9,8 +9,9 @@
   --tint: #f6e7d7;
   --error: #a52a24;
   --success: #236343;
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-body: "Source Sans 3", Arial, sans-serif;
+  --font-display: var(--font-bangers), cursive, sans-serif;
+  --font-body: var(--font-syne), sans-serif;
+  --space-1: 4px;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

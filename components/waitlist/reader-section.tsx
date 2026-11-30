@@ -3,7 +3,7 @@ import { AudienceLink } from "./waitlist-context";
 export function ReaderSection() {
   return (
     <section
-      className="reader-section wrap section-space"
+      className="reader-section wrap section-space border-t border-ink"
       id="readers"
       aria-labelledby="reader-title"
     >

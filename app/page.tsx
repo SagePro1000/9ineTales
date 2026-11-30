@@ -17,7 +17,7 @@ export default function HomePage() {
       <SiteHeader />
       <main id="main">
         <HeroSection collectionEnabled={collectionEnabled} />
-        <StoryStrip />
+        {/* <StoryStrip /> */}
         <ReaderSection />
         <CreatorSection />
         <ProcessSection />
