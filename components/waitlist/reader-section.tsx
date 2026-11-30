@@ -1,59 +1,84 @@
-import { AudienceLink } from "./waitlist-context";
+import Link from "next/link";
+import {
+  eyebrowClass,
+  h2Class,
+  sectionSpaceClass,
+  textActionClass,
+  wrapClass,
+} from "@/components/ui-classes";
 
 export function ReaderSection() {
   return (
-    <section
-      className="reader-section wrap section-space border-t border-ink"
-      id="readers"
-      aria-labelledby="reader-title"
-    >
-      <div className="section-intro">
-        <p className="eyebrow">01 / For the readers</p>
-        <h2 id="reader-title">
-          Your next obsession
-          <br />
-          could start here.
-        </h2>
-        <p>
-          Discover new voices, follow characters you care about, and come back
-          for the next chapter.
-        </p>
-        <AudienceLink className="button" role="reader">
-          Join as a reader <span aria-hidden="true">↗</span>
-        </AudienceLink>
-      </div>
-      <div className="feature-list">
-        <article>
-          <span className="feature-number">01</span>
-          <div>
-            <h3>Stories closer to home.</h3>
-            <p>
-              Comics and serial novels from African creators, with Nigerian
-              voices at the heart of our first collection.
+    <section id="readers" aria-labelledby="reader-title">
+      <div className={`${wrapClass} ${sectionSpaceClass}`}>
+        <div className="mb-8 min-[821px]:mb-12 print:hidden">
+          <Link
+            className={`${textActionClass} text-text hover:text-secondary`}
+            href="/"
+            scroll={false}
+          >
+            ← Back to home
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 gap-9 min-[601px]:grid-cols-[1fr_1.1fr] min-[601px]:gap-10 min-[821px]:gap-15 min-[1151px]:gap-27.5">
+          <div className="min-w-0">
+            <h2 id="reader-title" className={h2Class}>
+              Your next obsession
+              <br />
+              could start here.
+            </h2>
+            <p className="mt-6 max-w-100 text-muted min-[601px]:max-w-87.5">
+              Discover new voices, follow characters you care about, and come back
+              for the next chapter.
             </p>
           </div>
-        </article>
-        <article>
-          <span className="feature-number">02</span>
-          <div>
-            <h3>A chapter at a time.</h3>
-            <p>
-              Discover a story, get drawn into its world, and follow along as
-              new chapters are released.
-            </p>
+          <div className="min-w-0">
+            <article className="flex items-start gap-5 border-b border-line pt-0 pb-6 min-[601px]:gap-6">
+              <span className="shrink-0 font-display text-[1.2rem] font-bold leading-normal text-secondary">
+                01
+              </span>
+              <div>
+                <h3 className="text-[1.45rem] font-semibold leading-tight">
+                  Stories closer to home.
+                </h3>
+                <p className="mt-2.25 max-w-[65ch] text-[1.0625rem] text-muted">
+                  Original comics and serial novels rooted in African imagination,
+                  featuring fresh voices and worlds that feel familiar yet brand
+                  new.
+                </p>
+              </div>
+            </article>
+            <article className="flex items-start gap-5 border-b border-line py-6 min-[601px]:gap-6">
+              <span className="shrink-0 font-display text-[1.2rem] font-bold leading-normal text-secondary">
+                02
+              </span>
+              <div>
+                <h3 className="text-[1.45rem] font-semibold leading-tight">
+                  A chapter at a time.
+                </h3>
+                <p className="mt-2.25 max-w-[65ch] text-[1.0625rem] text-muted">
+                  Jump into a series, get hooked on the characters, and get
+                  notified the moment new chapters drop.
+                </p>
+              </div>
+            </article>
+            <article className="flex items-start gap-5 border-b border-line py-6 min-[601px]:gap-6">
+              <span className="shrink-0 font-display text-[1.2rem] font-bold leading-normal text-secondary">
+                03
+              </span>
+              <div>
+                <h3 className="text-[1.45rem] font-semibold leading-tight">
+                  Built around your connection.
+                </h3>
+                <p className="mt-2.25 max-w-[65ch] text-[1.0625rem] text-muted">
+                  Enjoy smooth, lightweight mobile reading with smaller downloads
+                  and offline chapter saves—so a weak signal never interrupts a
+                  cliffhanger.
+                </p>
+              </div>
+            </article>
           </div>
-        </article>
-        <article>
-          <span className="feature-number">03</span>
-          <div>
-            <h3>Built around your connection.</h3>
-            <p>
-              We’re designing for comfortable mobile reading, smaller downloads,
-              and saved chapters you can read offline.
-            </p>
-            <span className="status-label">Planned for testing</span>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
   );

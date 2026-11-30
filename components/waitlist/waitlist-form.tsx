@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useWaitlist, type AudienceRole } from "./waitlist-context";
+import { type AudienceRole } from "./waitlist-context";
+import { buttonClass, textActionClass } from "@/components/ui-classes";
 
 const messages: Record<AudienceRole, string> = {
   reader:
@@ -11,20 +12,19 @@ const messages: Record<AudienceRole, string> = {
   both: "You would receive reader updates, early testing opportunities, and creator pilot information.",
 };
 
+const fieldLabelClass = "mb-3 block text-base font-bold overflow-anywhere";
+const inputControlClass =
+  "min-h-[50px] w-full rounded-none border border-muted bg-surface p-[13px] text-base text-text placeholder:text-muted aria-[invalid=true]:border-2 aria-[invalid=true]:border-error focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]";
+const fieldErrorClass = "mt-[7px] max-w-[65ch] text-sm text-error empty:hidden";
+const formNoteClass = "mt-[18px] max-w-[65ch] text-sm text-muted";
+
 export function WaitlistForm({
+  role,
   collectionEnabled = false,
 }: {
+  role: AudienceRole;
   collectionEnabled?: boolean;
 }) {
-  const { resetVersion } = useWaitlist();
-  // Only a completed preview is reset by an audience-specific CTA.
-  return (
-    <FormFields key={resetVersion} collectionEnabled={collectionEnabled} />
-  );
-}
-
-function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
-  const { role, setRole, setPreviewComplete } = useWaitlist();
   const [ready, setReady] = useState(false);
   const [email, setEmail] = useState("");
   const [consent, setConsent] = useState(false);
@@ -73,7 +73,6 @@ function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
       return;
     }
 
-    const signupRole = role;
     if (collectionEnabled) {
       submittingRef.current = true;
       setSubmitting(true);
@@ -86,7 +85,7 @@ function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             email: trimmed,
-            role: signupRole,
+            role,
             consent,
             website,
             ...(source && /^[a-z0-9_-]{1,64}$/i.test(source) ? { source } : {}),
@@ -112,21 +111,18 @@ function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
         setSubmitting(false);
       }
     }
-    // The disabled mode remains a preview and never contacts the signup endpoint.
+
     setEmail("");
-    setSubmittedRole(signupRole);
-    setPreviewComplete(true);
+    setSubmittedRole(role);
   }
 
   function resetSignup() {
     setSubmittedRole(null);
-    setPreviewComplete(false);
     setEmail("");
     setConsent(false);
     setEmailError("");
     setConsentError("");
     setSubmitError("");
-    setRole("reader");
     requestAnimationFrame(() => emailRef.current?.focus());
   }
 
@@ -134,34 +130,19 @@ function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
     <>
       <form
         id="waitlist-form"
+        className="aria-busy:cursor-wait"
         noValidate
         hidden={submittedRole !== null}
         onSubmit={handleSubmit}
         aria-busy={submitting}
       >
-        <fieldset disabled={submitting}>
-          <legend>I’m joining as a…</legend>
-          <div className="role-options">
-            {(["reader", "creator", "both"] as const).map((option) => (
-              <label key={option}>
-                <input
-                  type="radio"
-                  name="role"
-                  value={option}
-                  checked={role === option}
-                  onChange={() => setRole(option)}
-                />
-                <span>{option.charAt(0).toUpperCase() + option.slice(1)}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <label className="field-label" htmlFor="email">
+        <label className={fieldLabelClass} htmlFor="email">
           Email address
         </label>
         <input
           ref={emailRef}
           id="email"
+          className={inputControlClass}
           name={ready ? "email" : undefined}
           type="email"
           autoComplete="email"
@@ -179,12 +160,14 @@ function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
           aria-invalid={emailError ? true : undefined}
           aria-describedby="email-error form-note"
         />
-        <p id="email-error" className="field-error" aria-live="polite">
+        <p id="email-error" className={fieldErrorClass} aria-live="polite">
           {emailError}
         </p>
-        <label className="consent-label">
+
+        <label className="mt-3.75 flex items-start gap-3 text-[0.9375rem] leading-normal overflow-anywhere">
           <input
             ref={consentRef}
+            className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-secondary focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]"
             type="checkbox"
             id="consent"
             required
@@ -202,11 +185,12 @@ function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
             unsubscribe at any time.
           </span>
         </label>
-        <p id="consent-error" className="field-error" aria-live="polite">
+        <p id="consent-error" className={fieldErrorClass} aria-live="polite">
           {consentError}
         </p>
+
         {collectionEnabled ? (
-          <div className="signup-bot-trap" aria-hidden="true">
+          <div className="sr-only" aria-hidden="true">
             <label htmlFor="signup-website">Leave this field empty</label>
             <input
               id="signup-website"
@@ -218,85 +202,69 @@ function FormFields({ collectionEnabled }: { collectionEnabled: boolean }) {
             />
           </div>
         ) : null}
-        <p id="submit-error" className="field-error" role="alert">
+
+        <p id="submit-error" className={fieldErrorClass} role="alert">
           {submitError}
         </p>
-        <button
-          className="button signup-button"
-          type="submit"
-          disabled={!ready || submitting}
-          aria-describedby="form-note submit-error"
-        >
-          {submitting
-            ? "Requesting confirmation…"
-            : collectionEnabled
-              ? "Join the waitlist"
-              : "Preview my signup"}{" "}
-          <span aria-hidden="true">↗</span>
-        </button>
-        <p id="form-note" className="form-note">
-          {collectionEnabled ? (
-            <>
-              Confirm your email before receiving updates. Read our{" "}
-              <a href="/privacy/">waitlist privacy notice</a>.
-            </>
-          ) : (
-            "Prototype only. Your email is not sent, saved, or added to a mailing list."
-          )}
-        </p>
+
+        <div className="mt-6.5 flex justify-end">
+          <button
+            className={buttonClass}
+            type="submit"
+            disabled={!ready || submitting}
+            aria-describedby="form-note submit-error"
+          >
+            {submitting
+              ? "Requesting confirmation…"
+              : collectionEnabled
+                ? "Join the waitlist"
+                : "Preview my signup"}{" "}
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
         <noscript>
-          <p className="form-note">
+          <p className={formNoteClass}>
             {collectionEnabled
               ? "Enable JavaScript to join the waitlist."
               : "Enable JavaScript to try the signup preview."}
           </p>
         </noscript>
       </form>
+
       <div
         ref={resultRef}
         id="signup-result"
+        className="focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]"
         hidden={submittedRole === null}
         role="status"
         tabIndex={-1}
       >
-        <span className="success-mark" aria-hidden="true">
+        <span
+          className="mb-5.5 grid h-12 w-12 place-items-center border-2 border-border bg-primary text-[1.7rem]"
+          aria-hidden="true"
+        >
           ✓
         </span>
-        <h3>
+        <h3 className="font-display text-[2.75rem] font-extrabold leading-[1.05] tracking-[0.02em] overflow-anywhere">
           {collectionEnabled
             ? "Check your inbox to confirm."
             : "Your first chapter starts here."}
         </h3>
-        <p id="signup-message">
+        <p id="signup-message" className="mt-4.5 max-w-[65ch]">
           {collectionEnabled
             ? "For a new, eligible email address, we request a confirmation email. Click its link to join the waitlist, and check spam if it hasn’t arrived."
             : submittedRole
               ? messages[submittedRole]
               : ""}
         </p>
-        <p className="form-note">
+        <p className={formNoteClass}>
           {collectionEnabled
             ? "Already subscribed or previously unsubscribed? This form won’t change your existing preferences or subscription. Repeat requests may not send another email."
             : "This is the confirmation design. No signup was saved and no email will be sent."}
         </p>
-        {submittedRole && !collectionEnabled ? (
-          <details className="optional-question">
-            <summary>One optional question</summary>
-            <label className="field-label" htmlFor="format-interest">
-              What would you like to explore?
-            </label>
-            <select id="format-interest" defaultValue="Comics and novels">
-              <option>Comics and novels</option>
-              <option>Comics</option>
-              <option>Serial novels</option>
-            </select>
-            <p className="form-note">
-              Demonstration only; this answer is not collected.
-            </p>
-          </details>
-        ) : null}
         <button
-          className="text-action"
+          className={`${textActionClass} mt-5.5`}
           type="button"
           id="reset-signup"
           onClick={resetSignup}

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { HashScroll } from "@/components/hash-scroll";
-import "@/styles/tokens.css";
 import "./globals.css";
 import { Bangers, Syne } from "next/font/google"
 

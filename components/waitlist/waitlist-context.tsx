@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 export type AudienceRole = "reader" | "creator" | "both";
@@ -14,8 +15,14 @@ type WaitlistContextValue = {
 
 const WaitlistContext = createContext<WaitlistContextValue | null>(null);
 
-export function WaitlistProvider({ children }: { children: ReactNode }) {
-  const [role, setRole] = useState<AudienceRole>("reader");
+export function WaitlistProvider({
+  children,
+  initialRole = "reader",
+}: {
+  children: ReactNode;
+  initialRole?: AudienceRole;
+}) {
+  const [role, setRole] = useState<AudienceRole>(initialRole);
   const [resetVersion, setResetVersion] = useState(0);
   const [previewComplete, setPreviewComplete] = useState(false);
 
@@ -43,36 +50,19 @@ export function useWaitlist() {
   return context;
 }
 
-/** Preselect the audience while preserving an unfinished signup. */
 export function AudienceLink({
   role,
   className,
   children,
 }: {
-  role: AudienceRole;
+  role: "reader" | "creator";
   className?: string;
   children: ReactNode;
 }) {
-  const { chooseRole } = useWaitlist();
+  const href = role === "creator" ? "/creator" : "/reader";
   return (
-    <a
-      href="#waitlist"
-      className={className}
-      data-role-target={role}
-      onClick={(event) => {
-        if (
-          event.defaultPrevented ||
-          event.button !== 0 ||
-          event.metaKey ||
-          event.ctrlKey ||
-          event.shiftKey ||
-          event.altKey
-        )
-          return;
-        chooseRole(role);
-      }}
-    >
+    <Link href={href} scroll={false} className={className} data-role-target={role}>
       {children}
-    </a>
+    </Link>
   );
 }
