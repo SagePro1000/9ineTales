@@ -14,7 +14,7 @@ const messages: Record<AudienceRole, string> = {
 
 const fieldLabelClass = "mb-3 block text-base font-bold overflow-anywhere";
 const inputControlClass =
-  "min-h-[50px] w-full rounded-none border border-muted bg-surface p-[13px] text-base text-text placeholder:text-muted aria-[invalid=true]:border-2 aria-[invalid=true]:border-error focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]";
+  "min-h-[50px] w-full rounded-none border-2 border-border bg-surface p-[13px] text-base text-text placeholder:text-muted aria-[invalid=true]:border-2 aria-[invalid=true]:border-error focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]";
 const fieldErrorClass = "mt-[7px] max-w-[65ch] text-sm text-error empty:hidden";
 const formNoteClass = "mt-[18px] max-w-[65ch] text-sm text-muted";
 
@@ -158,7 +158,9 @@ export function WaitlistForm({
             }
           }}
           aria-invalid={emailError ? true : undefined}
-          aria-describedby="email-error form-note"
+          aria-describedby={
+            collectionEnabled ? "email-error" : "email-error form-note"
+          }
         />
         <p id="email-error" className={fieldErrorClass} aria-live="polite">
           {emailError}
@@ -207,18 +209,27 @@ export function WaitlistForm({
           {submitError}
         </p>
 
-        <div className="mt-6.5 flex justify-end">
+        <div
+          className={
+            collectionEnabled
+              ? "mt-6.5 flex justify-end"
+              : "mt-6.5 flex flex-wrap items-center justify-between gap-4"
+          }
+        >
+          {!collectionEnabled ? (
+            <p id="form-note" className="max-w-[65ch] text-sm text-muted">
+              Demo mode: emails are not saved or sent yet.
+            </p>
+          ) : null}
           <button
             className={buttonClass}
             type="submit"
             disabled={!ready || submitting}
-            aria-describedby="form-note submit-error"
+            aria-describedby={
+              !collectionEnabled ? "form-note submit-error" : "submit-error"
+            }
           >
-            {submitting
-              ? "Requesting confirmation…"
-              : collectionEnabled
-                ? "Join the waitlist"
-                : "Preview my signup"}{" "}
+            {submitting ? "Requesting confirmation…" : "Sign up"}{" "}
             <span aria-hidden="true">↗</span>
           </button>
         </div>

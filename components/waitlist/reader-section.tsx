@@ -22,11 +22,11 @@ export function ReaderSection() {
         </div>
         <div className="grid grid-cols-1 gap-9 min-[601px]:grid-cols-[1fr_1.1fr] min-[601px]:gap-10 min-[821px]:gap-15 min-[1151px]:gap-27.5">
           <div className="min-w-0">
-            <h2 id="reader-title" className={h2Class}>
+            <h1 id="reader-title" className={`${h2Class} text-secondary`}>
               Your next obsession
               <br />
               could start here.
-            </h2>
+            </h1>
             <p className="mt-6 max-w-100 text-muted min-[601px]:max-w-87.5">
               Discover new voices, follow characters you care about, and come back
               for the next chapter.
@@ -38,9 +38,9 @@ export function ReaderSection() {
                 01
               </span>
               <div>
-                <h3 className="text-[1.45rem] font-semibold leading-tight">
+                <h2 className="text-[1.45rem] font-semibold leading-tight text-secondary">
                   Stories closer to home.
-                </h3>
+                </h2>
                 <p className="mt-2.25 max-w-[65ch] text-[1.0625rem] text-muted">
                   Original comics and serial novels rooted in African imagination,
                   featuring fresh voices and worlds that feel familiar yet brand
@@ -53,9 +53,9 @@ export function ReaderSection() {
                 02
               </span>
               <div>
-                <h3 className="text-[1.45rem] font-semibold leading-tight">
+                <h2 className="text-[1.45rem] font-semibold leading-tight text-secondary">
                   A chapter at a time.
-                </h3>
+                </h2>
                 <p className="mt-2.25 max-w-[65ch] text-[1.0625rem] text-muted">
                   Jump into a series, get hooked on the characters, and get
                   notified the moment new chapters drop.
@@ -67,9 +67,9 @@ export function ReaderSection() {
                 03
               </span>
               <div>
-                <h3 className="text-[1.45rem] font-semibold leading-tight">
+                <h2 className="text-[1.45rem] font-semibold leading-tight text-secondary">
                   Built around your connection.
-                </h3>
+                </h2>
                 <p className="mt-2.25 max-w-[65ch] text-[1.0625rem] text-muted">
                   Enjoy smooth, lightweight mobile reading with smaller downloads
                   and offline chapter saves—so a weak signal never interrupts a
