@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandLogo } from "./brand-logo";
 import { textActionClass, wrapClass } from "./ui-classes";
 
 type Mode = "waitlist" | "subpage";
@@ -17,20 +18,14 @@ export function SkipLink() {
 export function SiteHeader({ mode = "waitlist" }: { mode?: Mode }) {
   return (
     <header
-      className={`${wrapClass} flex h-auto min-h-22 flex-wrap items-center justify-between gap-4 py-4 min-[821px]:h-28 min-[821px]:flex-nowrap min-[821px]:gap-6 min-[821px]:py-0`}
+      className={`${wrapClass} flex items-center justify-between gap-4 py-4 min-[821px]:py-5`}
     >
       <Link
-        className="shrink-0 focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]"
+        className="inline-flex shrink-0 items-center focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]"
         href="/"
         aria-label="9inetales home"
       >
-        <img
-          className="block h-auto w-40 max-w-full min-[821px]:w-49"
-          src="/assets/logos/horizontal.svg"
-          width={196}
-          height={48}
-          alt="9inetales"
-        />
+        <BrandLogo className="block h-11 w-auto min-[821px]:h-14" />
       </Link>
       {mode === "subpage" ? (
         <Link className={textActionClass} href="/" scroll={false}>
@@ -38,7 +33,7 @@ export function SiteHeader({ mode = "waitlist" }: { mode?: Mode }) {
         </Link>
       ) : (
         <nav
-          className="flex gap-5.5 text-base font-semibold min-[1151px]:gap-8 print:hidden"
+          className="flex items-center gap-6 text-sm font-bold tracking-[0.04em] uppercase min-[821px]:gap-8 print:hidden"
           aria-label="Main navigation"
         >
           <Link
@@ -64,21 +59,15 @@ export function SiteHeader({ mode = "waitlist" }: { mode?: Mode }) {
 export function SiteFooter() {
   return (
     <footer
-      className={`${wrapClass} grid grid-cols-1 items-start justify-between gap-4.5 py-7.5 min-[601px]:grid-cols-[1fr_auto] min-[601px]:items-center min-[601px]:gap-6.25 min-[601px]:py-10`}
+      className={`${wrapClass} grid grid-cols-1 items-start justify-between gap-4.5 border-t border-line py-8 min-[601px]:grid-cols-[1fr_auto] min-[601px]:items-center min-[601px]:gap-6.25 min-[601px]:py-10`}
     >
       <div className="flex min-w-0 flex-col items-start gap-2.5">
         <Link
-          className="min-w-0 shrink-0 focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]"
+          className="inline-flex min-w-0 shrink-0 items-center focus-visible:outline-[3px] focus-visible:outline-secondary focus-visible:outline-offset-[5px]"
           href="/"
           aria-label="9inetales home"
         >
-          <img
-            className="block h-auto w-40 max-w-full min-[601px]:w-49"
-            src="/assets/logos/horizontal.svg"
-            width={180}
-            height={44}
-            alt="9inetales"
-          />
+          <BrandLogo className="block h-10 w-auto min-[601px]:h-12" />
         </Link>
         <p className="min-w-0 max-w-[65ch] text-base text-muted">
           Original voices. A world of possibility.

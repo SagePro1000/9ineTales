@@ -210,17 +210,8 @@ export function WaitlistForm({
         </p>
 
         <div
-          className={
-            collectionEnabled
-              ? "mt-6.5 flex justify-end"
-              : "mt-6.5 flex flex-wrap items-center justify-between gap-4"
-          }
+          className={"mt-6.5 flex justify-end"}
         >
-          {!collectionEnabled ? (
-            <p id="form-note" className="max-w-[65ch] text-sm text-muted">
-              Demo mode: emails are not saved or sent yet.
-            </p>
-          ) : null}
           <button
             className={buttonClass}
             type="submit"
@@ -229,7 +220,7 @@ export function WaitlistForm({
               !collectionEnabled ? "form-note submit-error" : "submit-error"
             }
           >
-            {submitting ? "Requesting confirmation…" : "Sign up"}{" "}
+            {submitting ? "Requesting confirmation…" : "Submit"}{" "}
             <span aria-hidden="true">↗</span>
           </button>
         </div>

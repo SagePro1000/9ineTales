@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description:
     "An upcoming home for original comics and serial novels by African creators, starting in Nigeria. Discover the 9inetales reader and creator waitlist.",
   robots: { index: false, follow: false },
-  icons: { icon: "/assets/logos/symbol.svg" },
+  icons: { icon: "/assets/logos/logo.png" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
